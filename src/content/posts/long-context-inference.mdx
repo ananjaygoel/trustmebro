@@ -1,0 +1,43 @@
+---
+title: "Long-Context Inference"
+excerpt: "Overview This post is divided into four parts; they are: • The Cost of a Long Context • Chunked Prefill • Managing Long-Lived KV State • ..."
+category: "ai"
+date: 2026-11-29
+publishedAt: "2026-11-29T14:45:49.725Z"
+image: "https://machinelearningmastery.com/wp-content/uploads/2026/11/mike-erskine-FBzCVmJcVoY-unsplash-scaled.jpg"
+author: "the tea spiller ☕"
+source: "ML Mastery"
+featured: false
+---
+
+## What's Happening
+
+Here's the thing: Overview This post is divided into four parts; they are: • The Cost of a Long Context • Chunked Prefill • Managing Long-Lived KV State • Selecting Useful Context The Cost of a Long Context For full causal attention over a prompt of $N$ tokens, prefill attention computes a triangular portion of an $N \times N$ score matrix.
+
+Long-Context Inference By Adrian Tam on in Inference from Transformer Models 0 Post A model may accept a long context without serving it efficiently or using it reliably. Long prompts increase prefill work, KV cache memory, and time to first token. (shocking, we know)
+
+They can also delay short requests that the same accelerator.
+
+## The Details
+
+Long-context inference first requires a model that supports the intended sequence length. Positional encodings and the range used during training limit the positions a checkpoint can handle reliably.
+
+The combined prompt and generated output must remain within that backed context window. This post assumes that requirement is satisfied and focuses on serving the backed context efficiently, not on extending the model beyond its designed limit.
+
+## Why This Matters
+
+Long-context inference so raises two separate questions. Can the runtime process and retain the tokens within its memory and latency budget? Can the model find and use the relevant information across those tokens?
+
+The AI space continues to evolve at a wild pace, with developments like this becoming more common.
+
+## Key Takeaways
+
+- A larger configured context window answers neither question by itself.
+- The arithmetic so grows approximately with $N^2$, although tiled kernels such as FlashAttention avoid storing the complete matrix.
+- After prefill, each decode query attends over the cached sequence.
+
+## The Bottom Line
+
+After prefill, each decode query attends over the cached sequence. Its attention work grows approximately linearly with the current sequence length.
+
+We want to hear your thoughts on this.
