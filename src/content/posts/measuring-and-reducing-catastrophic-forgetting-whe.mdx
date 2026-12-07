@@ -1,0 +1,42 @@
+---
+title: "Measuring and Reducing Catastrophic Forgetting When You F..."
+excerpt: "In this article, you will learn how to measure catastrophic forgetting when fine-tuning a small language model, and how to compare practi..."
+category: "ai"
+date: 2026-12-07
+publishedAt: "2026-12-07T17:53:55.489Z"
+image: "https://machinelearningmastery.com/wp-content/uploads/2026/12/mlm-measuring-and-reducing-catastrophic-forgetting-when-you-fine-tune-a-small-llm-feature.webp"
+author: "the tea spiller ☕"
+source: "ML Mastery"
+featured: false
+---
+
+## What's Happening
+
+So get this: In this article, you will learn how to measure catastrophic forgetting when fine-tuning a small language model, and how to compare practical strategies for reducing...
+
+Measuring and Reducing Catastrophic Forgetting When You Fine-Tune a Small LLM By Iván Palomares Carrascosa on in Language Models 0 Post In this article, you will learn how to measure catastrophic forgetting when fine-tuning a small language model, and how to compare practical strategies for reducing it. Topics we will cover include: How to fine-tune Qwen3-0. (let that sink in)
+
+6B with LoRA on a medical question-answering dataset using Hugging Face TRL and PEFT.
+
+## The Details
+
+How to measure general-knowledge retention before and after fine-tuning with a logit-based ARC-Easy evaluation. How lowering the LoRA rank, mixing in replay data, and applying regularization compare as ways to mitigate catastrophic forgetting.
+
+Introduction Fine-tuning a small, open-source language model usually referred to as an LLM for short, even the smaller ones! Is now possible in a matter of minutes thanks to state-of-the-art techniques and fast GPU environments.
+
+## Why This Matters
+
+The catch is a problem known as catastrophic forgetting . This problem occurs when the training process behind fine-tuning is pushed way too far, causing the model to quietly degrade on general-knowledge reasoning tasks it used to perform pretty well on. This article teaches you how to fine-tune a small LLM, specifically Qwen/Qwen3-0.
+
+The AI space continues to evolve at a wild pace, with developments like this becoming more common.
+
+## Key Takeaways
+
+- 6B , on a medical dataset for question answering.
+- We will then apply and compare three mitigation strategies and evaluate the results.
+
+## The Bottom Line
+
+0" trl peft datasets accelerate 1 ! Pip install - qU "transformers=4.
+
+We want to hear your thoughts on this.
