@@ -1,0 +1,44 @@
+---
+title: "Disaggregated Prefill and Decode"
+excerpt: "Overview This post is divided into five parts; they are: • Request and KV State Flow • A Two-Stage Queue Simulation • The KV Transfer Bre..."
+category: "ai"
+date: 2026-12-09
+publishedAt: "2026-12-09T03:01:58.866Z"
+image: "https://machinelearningmastery.com/wp-content/uploads/2026/12/jason-jeandron-l02_lpZ0JDA-unsplash-scaled.jpg"
+author: "the tea spiller ☕"
+source: "ML Mastery"
+featured: false
+---
+
+## What's Happening
+
+So get this: Overview This post is divided into five parts; they are: • Request and KV State Flow • A Two-Stage Queue Simulation • The KV Transfer Break-Even Point • Placement, Failures, and Measurement • An Experimental vLLM Example Request and KV State Flow In a colocated engine, one worker handles both phases and keeps the cache on the same device.
+
+Disaggregated Prefill and Decode By Adrian Tam on in Inference from Transformer Models 0 Post Prefill processes many prompt positions at once. Decode repeatedly produces one new position for each active sequence. (it feels like chaos)
+
+These phases stress hardware differently and can interfere when they a worker: a large prefill may delay the next token of a stream already in progress.
+
+## The Details
+
+Disaggregated serving puts prefill and decode on different worker pools. This can make their latency targets easier to tune independently, but the decode worker must receive the prompt’s KV state before it can continue generation.
+
+The transfer is a new cost and a new failure point. In this post, you will learn about: How prefill and decode use separate worker pools How KV transfer and two queues change request latency How to decide when disaggregation helps a workload How vLLM rn connects experimental prefill and decode instances Let’s get kicked off.
+
+## Why This Matters
+
+Disaggregated Prefill and Decode. In a disaggregated engine, the path is: In this workflow, prefill samples the first output token from the final prompt logits. It transfers that token ID with the prompt KV blocks.
+
+The AI space continues to evolve at a wild pace, with developments like this becoming more common.
+
+## Key Takeaways
+
+- The decode worker processes that token to produce the next one.
+- The metadata must identify the model and adapter revision, positions, dtype, and so on.
+- Sending only a byte array is insufficient if the decode worker does not know which logical token blocks it represents.
+- The decode worker must not start attending to a block until its transfer is complete.
+
+## The Bottom Line
+
+The decode worker must not start attending to a block until its transfer is complete. Prefill workers can be sized for large prompt batches.
+
+What do you think about all this?
